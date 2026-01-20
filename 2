@@ -1,0 +1,33 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parameter für den Freistoß
+v0 = 30  # Anfangsgeschwindigkeit in m/s
+angle = 30  # Abschusswinkel in Grad
+h0 = 0  # Höhe des Balls beim Abschuss in m
+g = 9.81  # Erdbeschleunigung in m/s²
+
+# Umwandlung des Winkels in Bogenmaß
+theta = np.radians(angle)
+
+# Zeitberechnung
+t_flight = (2 * v0 * np.sin(theta)) / g
+
+# Zeitpunkte zur Berechnung der Flugbahn
+t = np.linspace(0, t_flight, num=500)
+
+# Berechnung der x- und y-Positionen
+x = v0 * np.cos(theta) * t
+y = h0 + v0 * np.sin(theta) * t - 0.5 * g * t**2
+
+# Plot der Flugbahn
+plt.figure(figsize=(10, 5))
+plt.plot(x, y)
+plt.title('Flugbahn des Freistoßes')
+plt.xlabel('Entfernung (m)')
+plt.ylabel('Höhe (m)')
+plt.grid()
+plt.axhline(0, color='black', lw=0.5, ls='--')
+plt.xlim(0, np.max(x) + 10)
+plt.ylim(0, np.max(y) + 10)
+plt.show()
